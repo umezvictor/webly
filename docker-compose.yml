@@ -1,0 +1,46 @@
+services:
+  webly:
+    image: ${DOCKER_REGISTRY-}webly
+    container_name: webly
+    build:
+      context: .
+      dockerfile: src/API/Dockerfile
+    environment:
+      # Use environment variables for connection strings
+      CONNECTION_STRING: "Server=sqldb;Database=TodoDb;User=sa;Password=#1989Vic.;TrustServerCertificate=True;"
+    ports:
+      - 5000:8080
+      - 5001:8081
+    depends_on:
+      - sqldb 
+    networks:
+      - app-network
+
+  sqldb: 
+    image: mcr.microsoft.com/mssql/server:2022-latest 
+    container_name: sql_server
+    environment:
+      ACCEPT_EULA: "Y"  
+      SA_PASSWORD: "#1989Vic."  
+    ports:
+      - 1433:1433  
+    networks:
+      - app-network
+
+  seq:
+    image: datalust/seq:latest
+    container_name: seq
+    environment:
+      - ACCEPT_EULA=Y
+      - SEQ_FIRSTRUN_ADMINPASSWORD=#1989Vic.
+    ports:
+      - 8081:80
+    networks:
+      - app-network
+
+networks:
+  app-network:
+  
+    
+
+  

@@ -1,0 +1,31 @@
+Set httpOnly cookie this way - this can not be set by the client. 
+it is only accessible by the server, which is more secure
+Response.Cookies.Append("tokenApiKey", accessTokenResponse.AccessToken, new CookieOptions
+    {
+        HttpOnly = true,
+        SameSite = SameSiteMode.Lax,
+         Secure = true, // use true in production (HTTPS)
+        Expires = DateTimeOffset.UtcNow.AddYears(10) // "forever"
+   });
+
+
+    "ConnectionStrings": {
+    "DefaultConnection": "Server=(localdb)\\MSSQLLocalDB;Database=TodoDb;Trusted_Connection=True;TrustServerCertificate=True;"
+  },
+
+  User clicks on the Google Sign-In button.
+Google provides an ID Token (credentialResponse.credential) upon successful login.
+The frontend sends this token to your backend (/api/auth/google).
+The backend validates the token and retrieves user information, completing the login.
+
+ci/cd
+tests
+azure
+
+dependency structure of webly - standard clean architecture pattern
+
+shared: doesn't reference any project
+domain: depends on shared
+application: depends on domain and shared
+infrastructure: depends on application and domain
+presentation: depends on infrastructure
